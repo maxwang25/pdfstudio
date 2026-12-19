@@ -1,0 +1,40 @@
+AI photo super-resolution models (photo/illustration track only;
+never used for document upscaling). Both load on demand only when
+the user selects AI upscaling, run fully on-device via ONNX Runtime
+Web (MIT, WebGPU where available, WASM otherwise), and are cached
+by the service worker after first download.
+
+1. clearreality-v1-fp16w.onnx (0.85 MB) — default "快速 AI"
+   ClearRealityV1 by Kim2091, SPAN architecture.
+   License: Apache-2.0 (author's model repository declares
+   apache-2.0). Source ONNX (fp32, opset 17) from the author's
+   release: https://huggingface.co/Kim2091/ClearRealityV1
+   (ONNX/fp32/4x-ClearRealityV1-fp32-opset17.onnx, sha256
+   bbce9d5a653281cfae07788d620bd4ec45712709bdf6349a06a893159efd97ce).
+   Weights rounded to fp16 storage with fp32 input/output kept
+   (onnxconverter-common); no other change.
+   ONNX sha256:
+   d89a86080fb9f46201be17b108a36caf8e7526b435581b26058dbae621badac9
+
+2. nomos-webphoto-realplksr-fp16w.onnx (15.1 MB) — "強力 AI"
+   4xNomosWebPhoto_RealPLKSR by Philip Hofmann (Helaman/Phips),
+   RealPLKSR architecture (7.4M params), GAN-trained on the
+   Nomos-v2 dataset for web-photo degradations (noise, lens blur,
+   JPEG/WebP recompression).
+   License: Creative Commons Attribution 4.0 International
+   (CC-BY-4.0), https://creativecommons.org/licenses/by/4.0/
+   Attribution: Philip Hofmann. No endorsement implied.
+   Converted by this project from the author's safetensors
+   checkpoint (sha256
+   9be0228f98156a100d6636d99b373ed2785b999723f9adc4cca504329ab157f2)
+   at https://huggingface.co/Phips/4xNomosWebPhoto_RealPLKSR
+   using spandrel + PyTorch ONNX export (opset 17, dynamic H/W);
+   see scripts/convert-nomos-realplksr.py. Weights then rounded
+   to fp16 storage, cast back to fp32 at load (fp32 compute;
+   scripts/convert-nomos-fp16w.py). Output vs the fp32 model
+   measured PSNR 80.1 dB, max 1 level at 8-bit (2026-12-19).
+   ONNX sha256:
+   88671bba167c76090fb623e09fed281ccab255e84eec748e2d8af6272886507e
+
+The previous Real-ESRGAN realesr-general-x4v3 model was removed
+2026-12-19 after measured comparison (see UPSCALE-AI-MODELS-20261219.md).

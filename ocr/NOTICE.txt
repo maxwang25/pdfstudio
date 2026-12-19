@@ -1,0 +1,23 @@
+PDF Studio local OCR runtime assets
+
+Tesseract.js 7.0.0 and tesseract.js-core 7.0.0 (Apache-2.0).
+Traditional Chinese chi_tra and English eng traineddata, 4.0.0_best_int variants.
+Models provided by @tesseract.js-data/chi_tra and @tesseract.js-data/eng, version 1.0.0.
+
+PP-OCRv4 (PaddleOCR) mobile detection/recognition models in ONNX form
+from the RapidOCR project (Apache-2.0), vendored unmodified:
+ch_PP-OCRv4_det_infer.onnx sha256 d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9
+ch_PP-OCRv4_rec_infer.onnx sha256 48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b
+ppocr_keys_v1.txt character dictionary from PaddleOCR.
+ONNX Runtime Web 1.20.1 (MIT) WASM runtime copied from node_modules.
+
+PP-OCRv5 mobile det/rec ONNX models (PaddleOCR, Apache-2.0), official
+inference tarballs self-hosted unmodified in public/ocr/ppocrv5/,
+loaded on demand only when the v5 trial toggle is selected:
+PP-OCRv5_mobile_det_infer.onnx sha256 a431985659dc921974177a95adcfbb90fd9e51989a5e04d70d0b75f597b6e61d
+PP-OCRv5_mobile_rec_infer.onnx sha256 da72dc72ca4dc220df0dfde68c1dedc31c58d3e76a25871122e5056227d50092
+ppocrv5_keys.txt extracted from the rec model inference.yml character_dict.
+@paddleocr/paddleocr-js 0.4.2 (Apache-2.0) was evaluated but not bundled:
+its 11MB worker duplicates OpenCV/ORT and defaults to a Baidu model CDN;
+
+All OCR processing is performed locally in the browser. No OCR endpoint or CDN is used.
